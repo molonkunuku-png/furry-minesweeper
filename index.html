@@ -2,99 +2,96 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Furry Minesweeper 🐾</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; justify-content: center; align-items: center;
+    padding: 12px;
+    transition: background 0.3s;
+  }
+  body.dark {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   }
   .container {
     background: rgba(255, 255, 255, 0.95);
-    border-radius: 24px;
-    padding: 24px;
+    border-radius: 24px; padding: 20px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-    max-width: 560px;
-    width: 100%;
+    max-width: 600px; width: 100%;
+    transition: background 0.3s;
+    position: relative;
   }
-  h1 {
-    text-align: center;
-    color: #c2185b;
-    font-size: 2rem;
-    margin-bottom: 4px;
-  }
-  .subtitle { text-align: center; color: #ad1457; margin-bottom: 16px; font-size: 0.95rem; }
-  .stats {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #fce4ec;
-    border-radius: 16px;
-    padding: 12px 20px;
-    margin-bottom: 16px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: #880e4f;
-  }
-  .stat-box { text-align: center; }
-  .stat-label { font-size: 0.7rem; text-transform: uppercase; opacity: 0.7; }
-  .difficulty {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    margin-bottom: 16px;
-  }
-  .diff-btn {
-    background: #f8bbd0;
-    border: 2px solid #f48fb1;
-    color: #880e4f;
-    padding: 8px 16px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: bold;
+  body.dark .container { background: rgba(30, 30, 50, 0.95); }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .top-bar-btns { display: flex; gap: 6px; }
+  .icon-btn {
+    background: #f8bbd0; border: 2px solid #f48fb1; border-radius: 50%;
+    width: 36px; height: 36px; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
     transition: all 0.2s;
   }
+  body.dark .icon-btn { background: #2a2a4a; border-color: #3a3a6a; color: #fff; }
+  .icon-btn:hover { transform: scale(1.1); }
+  .icon-btn.active { background: #c2185b; color: white; border-color: #c2185b; }
+  h1 { text-align: center; color: #c2185b; font-size: 1.6rem; margin-bottom: 2px; }
+  body.dark h1 { color: #f48fb1; }
+  .subtitle { text-align: center; color: #ad1457; margin-bottom: 12px; font-size: 0.9rem; }
+  body.dark .subtitle { color: #f48fb1; }
+  .stats {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #fce4ec; border-radius: 16px; padding: 10px 16px;
+    margin-bottom: 12px; font-size: 1rem; font-weight: bold; color: #880e4f;
+    transition: background 0.3s;
+  }
+  body.dark .stats { background: #2a2a4a; color: #f8bbd0; }
+  .stat-box { text-align: center; }
+  .stat-label { font-size: 0.65rem; text-transform: uppercase; opacity: 0.7; }
+  .difficulty { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .diff-btn {
+    background: #f8bbd0; border: 2px solid #f48fb1; color: #880e4f;
+    padding: 7px 14px; border-radius: 12px; cursor: pointer; font-weight: bold;
+    transition: all 0.2s; font-size: 0.9rem;
+  }
+  body.dark .diff-btn { background: #2a2a4a; border-color: #3a3a6a; color: #f8bbd0; }
   .diff-btn:hover { background: #f48fb1; color: white; }
+  body.dark .diff-btn:hover { background: #f48fb1; color: white; }
   .diff-btn.active { background: #c2185b; color: white; border-color: #c2185b; }
+  .board-wrap { overflow-x: auto; display: flex; justify-content: center; }
   .board {
-    display: grid;
-    gap: 3px;
-    background: #f8bbd0;
-    padding: 8px;
-    border-radius: 16px;
-    margin: 0 auto;
-    justify-content: center;
+    display: grid; gap: 3px; background: #f8bbd0; padding: 8px;
+    border-radius: 16px; margin: 0 auto; justify-content: center;
+    transition: background 0.3s;
   }
+  body.dark .board { background: #2a2a4a; }
   .cell {
-    width: 36px;
-    height: 36px;
-    background: #fce4ec;
-    border: 2px solid #f8bbd0;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1rem;
-    transition: all 0.15s;
+    width: 38px; height: 38px; min-width: 38px;
+    background: #fce4ec; border: 2px solid #f8bbd0; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-weight: bold; font-size: 1rem;
+    transition: transform 0.1s, background 0.15s;
   }
+  body.dark .cell { background: #3a3a5a; border-color: #2a2a4a; color: #fff; }
   .cell:hover:not(.revealed):not(.flagged) { background: #f48fb1; transform: scale(1.05); }
-  .cell.revealed {
-    background: #fff;
-    cursor: default;
-    border-color: #fce4ec;
-  }
+  body.dark .cell:hover:not(.revealed):not(.flagged) { background: #f48fb1; }
+  .cell.revealed { background: #fff; cursor: default; border-color: #fce4ec; }
+  body.dark .cell.revealed { background: #4a4a6a; border-color: #3a3a5a; }
   .cell.flagged { background: #ffe0b2; }
-  .cell.mine {
-    background: #ffcdd2;
-    animation: shake 0.4s;
+  body.dark .cell.flagged { background: #5a4a3a; }
+  .cell.mine { background: #ffcdd2; animation: shake 0.4s; }
+  body.dark .cell.mine { background: #5a2a2a; }
+  .cell.revealing { animation: popIn 0.2s ease-out; }
+  @keyframes popIn {
+    0% { transform: scale(0.6); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
   }
   .cell[data-num="1"] { color: #1976d2; }
   .cell[data-num="2"] { color: #388e3c; }
@@ -104,94 +101,95 @@
   .cell[data-num="6"] { color: #0097a7; }
   .cell[data-num="7"] { color: #424242; }
   .cell[data-num="8"] { color: #757575; }
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    25% { transform: translateX(-4px); }
-    75% { transform: translateX(4px); }
-  }
   .message {
-    text-align: center;
-    margin-top: 16px;
-    padding: 12px;
-    border-radius: 12px;
-    font-weight: bold;
-    display: none;
+    text-align: center; margin-top: 12px; padding: 10px; border-radius: 12px;
+    font-weight: bold; display: none;
   }
   .message.win { background: #c8e6c9; color: #2e7d32; display: block; }
   .message.lose { background: #ffcdd2; color: #c62828; display: block; }
   .reset-btn {
-    display: block;
-    margin: 12px auto 0;
-    background: #c2185b;
-    color: white;
-    border: none;
-    padding: 10px 24px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: bold;
+    display: block; margin: 10px auto 0; background: #c2185b; color: white;
+    border: none; padding: 10px 24px; border-radius: 12px; cursor: pointer;
+    font-size: 1rem; font-weight: bold;
   }
   .reset-btn:hover { background: #ad1457; }
-  .instructions { text-align: center; margin-top: 12px; color: #880e4f; font-size: 0.85rem; }
-  .leaderboard { margin-top: 16px; background: #fff3e0; border-radius: 12px; padding: 12px 16px; display: none; }
+  .instructions { text-align: center; margin-top: 10px; color: #880e4f; font-size: 0.8rem; }
+  body.dark .instructions { color: #f8bbd0; }
+  .leaderboard { margin-top: 12px; background: #fff3e0; border-radius: 12px; padding: 12px 16px; display: none; }
+  body.dark .leaderboard { background: #2a2a4a; }
   .leaderboard.show { display: block; }
-  .leaderboard h3 { text-align: center; color: #bf360c; margin-bottom: 8px; font-size: 1rem; }
-  .leaderboard table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  .leaderboard th { background: #f48fb1; color: white; padding: 6px; border-radius: 6px; }
-  .leaderboard td { padding: 5px 6px; text-align: center; border-bottom: 1px solid #ffe0b2; }
+  .leaderboard h3 { text-align: center; color: #bf360c; margin-bottom: 8px; font-size: 0.95rem; }
+  body.dark .leaderboard h3 { color: #ffab91; }
+  .leaderboard table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .leaderboard th { background: #f48fb1; color: white; padding: 5px; border-radius: 6px; }
+  body.dark .leaderboard th { background: #3a3a6a; }
+  .leaderboard td { padding: 4px 6px; text-align: center; border-bottom: 1px solid #ffe0b2; }
+  body.dark .leaderboard td { border-color: #3a3a5a; color: #ddd; }
   .leaderboard tr:last-child td { border-bottom: none; }
   .leaderboard .empty { text-align: center; color: #880e4f; opacity: 0.7; font-style: italic; }
-  .sound-toggle {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    background: #fff;
-    border: 2px solid #f48fb1;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    cursor: pointer;
-    font-size: 1.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  body.dark .leaderboard .empty { color: #f8bbd0; }
+  .stats-detail {
+    margin-top: 12px; background: #fff3e0; border-radius: 12px; padding: 12px 16px; display: none;
   }
-  .sound-toggle.muted { opacity: 0.5; }
+  body.dark .stats-detail { background: #2a2a4a; }
+  .stats-detail.show { display: block; }
+  .stats-detail h3 { text-align: center; color: #bf360c; margin-bottom: 8px; font-size: 0.95rem; }
+  body.dark .stats-detail h3 { color: #ffab91; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .stats-grid .stat-val { font-size: 1.2rem; font-weight: bold; color: #880e4f; }
+  body.dark .stats-grid .stat-val { color: #f8bbd0; }
+  .stats-grid .stat-lbl { font-size: 0.7rem; opacity: 0.7; text-transform: uppercase; }
+  .share-btn {
+    background: #f8bbd0; border: 2px solid #f48fb1; color: #880e4f;
+    padding: 7px 14px; border-radius: 12px; cursor: pointer; font-weight: bold;
+    font-size: 0.85rem; margin-top: 8px; width: 100%;
+  }
+  body.dark .share-btn { background: #2a2a4a; border-color: #3a3a6a; color: #f8bbd0; }
+  .confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+  @media (max-width: 480px) {
+    .cell { width: 32px; height: 32px; min-width: 32px; font-size: 0.85rem; }
+    .board { padding: 5px; gap: 2px; }
+    h1 { font-size: 1.3rem; }
+    .stats { font-size: 0.9rem; padding: 8px 12px; }
+  }
 </style>
 </head>
 <body>
-<div class="container" style="position:relative;">
-  <button class="sound-toggle" id="soundToggle" title="Toggle sound">🔊</button>
+<div class="container">
+  <div class="top-bar">
+    <button class="icon-btn" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+    <div class="top-bar-btns">
+      <button class="icon-btn" id="pauseBtn" title="Pause" aria-label="Pause game">⏸️</button>
+      <button class="icon-btn" id="flagModeBtn" title="Flag mode (mobile)" aria-label="Toggle flag mode">🚩</button>
+    </div>
+  </div>
   <h1>🐾 Furry Minesweeper</h1>
   <div class="subtitle">Find all the 🐾 without hitting a 💣!</div>
   <div class="stats">
-    <div class="stat-box">
-      <div class="stat-label">Mines</div>
-      <div id="mineCount">10</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">Time</div>
-      <div id="timer">0</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">Score</div>
-      <div id="score">0</div>
-    </div>
+    <div class="stat-box"><div class="stat-label">Mines</div><div id="mineCount">10</div></div>
+    <div class="stat-box"><div class="stat-label">Time</div><div id="timer">00:00</div></div>
+    <div class="stat-box"><div class="stat-label">Score</div><div id="score">0</div></div>
   </div>
   <div class="difficulty">
     <button class="diff-btn active" data-diff="easy">Easy</button>
     <button class="diff-btn" data-diff="medium">Medium</button>
     <button class="diff-btn" data-diff="hard">Hard</button>
   </div>
-  <div class="board" id="board"></div>
+  <div class="board-wrap"><div class="board" id="board"></div></div>
   <div class="message" id="message"></div>
   <button class="reset-btn" id="resetBtn">New Game 🎉</button>
-  <div class="instructions">Left click = reveal · Right click = flag 🚩</div>
+  <div class="instructions">Left click = reveal · Right click = flag 🚩 · Mobile: tap 🚩 button to flag</div>
   <div class="leaderboard" id="leaderboard">
     <h3>🏆 Best Times</h3>
     <div id="leaderboardContent"></div>
   </div>
+  <div class="stats-detail" id="statsDetail">
+    <h3>📊 Career Stats</h3>
+    <div class="stats-grid" id="statsGrid"></div>
+    <button class="share-btn" id="shareBtn">📋 Copy last win time</button>
+  </div>
 </div>
+<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
 
 <script>
 const DIFFICULTIES = {
@@ -200,10 +198,12 @@ const DIFFICULTIES = {
   hard:   { rows: 14, cols: 16, mines: 40 }
 };
 
-const EMOJIS = ['🐾','🐾','🐾','🐾','🐾','🐾','🐾','🐾'];
 const FLAG = '🚩';
-const MINE = '💣';
+const MINE = '🐾';
 let soundEnabled = true;
+let darkMode = false;
+let flagMode = false;
+let isPaused = false;
 
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 const audioCtx = new AudioCtx();
@@ -216,33 +216,33 @@ function playTone(freq, duration, type='sine', vol=0.08) {
   osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
   gain.gain.setValueAtTime(vol, audioCtx.currentTime);
   gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime + duration);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(); osc.stop(audioCtx.currentTime + duration);
 }
 
 function sfxReveal() { playTone(520, 0.08, 'sine', 0.06); }
 function sfxFlag()   { playTone(260, 0.12, 'triangle', 0.07); }
 function sfxBoom()   { playTone(90, 0.6, 'sawtooth', 0.12); playTone(55, 0.7, 'square', 0.08); }
 function sfxWin()    { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'sine', 0.1), i * 90)); }
+function sfxClick()  { playTone(600, 0.04, 'sine', 0.04); }
 
-const soundToggle = document.getElementById('soundToggle');
+const soundToggle = document.getElementById('soundToggle') || (() => {
+  const b = document.createElement('button'); b.className='icon-btn'; b.id='soundToggle'; b.title='Toggle sound'; b.textContent='🔊'; b.setAttribute('aria-label','Toggle sound');
+  document.querySelector('.top-bar').insertBefore(b, document.querySelector('.top-bar').firstChild);
+  return b;
+})();
 soundToggle.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
   soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
   soundToggle.classList.toggle('muted', !soundEnabled);
+  sfxClick();
 });
 
 let currentDiff = 'easy';
-let board = [];
-let revealed = [];
-let flagged = [];
-let rows, cols, mines;
-let gameOver = false;
-let firstClick = true;
-let timerInterval;
-let seconds = 0;
+let board = [], revealed = [], flagged = [];
+let rows, cols, mines, minePositions = new Set();
+let gameOver = false, firstClick = true, paused = false;
+let timerInterval, seconds = 0, lastWinTime = 0;
 let score = 0;
 
 const boardEl = document.getElementById('board');
@@ -251,20 +251,20 @@ const timerEl = document.getElementById('timer');
 const scoreEl = document.getElementById('score');
 const messageEl = document.getElementById('message');
 const resetBtn = document.getElementById('resetBtn');
-
 const lbEl = document.getElementById('leaderboard');
 const lbContent = document.getElementById('leaderboardContent');
+const statsDetail = document.getElementById('statsDetail');
+const statsGrid = document.getElementById('statsGrid');
+const pauseBtn = document.getElementById('pauseBtn');
+const flagModeBtn = document.getElementById('flagModeBtn');
+const darkToggle = document.getElementById('darkToggle');
+const shareBtn = document.getElementById('shareBtn');
 
-function getStorageKey() {
-  return `furryMinesweeper_best_${currentDiff}`;
-}
+function getStorageKey() { return `furryMinesweeper_best_${currentDiff}`; }
 
 function loadScores() {
-  try {
-    return JSON.parse(localStorage.getItem(getStorageKey())) || [];
-  } catch {
-    return [];
-  }
+  try { return JSON.parse(localStorage.getItem(getStorageKey())) || []; }
+  catch { return []; }
 }
 
 function saveScore(diff, time) {
@@ -276,23 +276,44 @@ function saveScore(diff, time) {
   localStorage.setItem(key, JSON.stringify(trimmed));
 }
 
+function loadStats() {
+  try { return JSON.parse(localStorage.getItem('furryMinesweeper_stats')) || { games:0, wins:0, streaks:0, bestStreak:0, diffStats:{} }; }
+  catch { return { games:0, wins:0, streaks:0, bestStreak:0, diffStats:{} }; }
+}
+
+function saveStats(stats) { localStorage.setItem('furryMinesweeper_stats', JSON.stringify(stats)); }
+
+function updateStatsUI() {
+  const stats = loadStats();
+  if (stats.games === 0) { statsDetail.classList.remove('show'); return; }
+  statsDetail.classList.add('show');
+  const wr = stats.games ? Math.round((stats.wins / stats.games) * 100) : 0;
+  const ds = stats.diffStats[currentDiff] || { games:0, wins:0 };
+  const diffWr = ds.games ? Math.round((ds.wins / ds.games) * 100) : 0;
+  statsGrid.innerHTML = `
+    <div><div class="stat-val">${stats.games}</div><div class="stat-lbl">Played</div></div>
+    <div><div class="stat-val">${stats.wins}</div><div class="stat-lbl">Wins</div></div>
+    <div><div class="stat-val">${wr}%</div><div class="stat-lbl">Win Rate</div></div>
+    <div><div class="stat-val">${stats.streaks}</div><div class="stat-lbl">Streak</div></div>
+    <div><div class="stat-val">${stats.bestStreak}</div><div class="stat-lbl">Best Streak</div></div>
+    <div><div class="stat-val">${diffWr}%</div><div class="stat-lbl">${currentDiff} WR</div></div>
+  `;
+}
+
 function renderLeaderboard() {
   const scores = loadScores();
-  if (scores.length === 0) {
-    lbEl.classList.remove('show');
-    return;
-  }
+  if (scores.length === 0) { lbEl.classList.remove('show'); return; }
   lbEl.classList.add('show');
-  lbContent.innerHTML = `
-    <table>
-      <tr><th>#</th><th>Time</th><th>Date</th></tr>
-      ${scores.map((s, i) => `<tr>
-        <td>${i + 1}</td>
-        <td>${s.time}s</td>
-        <td>${new Date(s.date).toLocaleDateString()}</td>
-      </tr>`).join('')}
-    </table>
-  `;
+  lbContent.innerHTML = `<table>
+    <tr><th>#</th><th>Time</th><th>Date</th></tr>
+    ${scores.map((s, i) => `<tr><td>${i+1}</td><td>${s.time}s</td><td>${new Date(s.date).toLocaleDateString()}</td></tr>`).join('')}
+  </table>`;
+}
+
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${m.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;
 }
 
 function initGame() {
@@ -301,15 +322,14 @@ function initGame() {
   board = Array.from({ length: rows }, () => Array(cols).fill(0));
   revealed = Array.from({ length: rows }, () => Array(cols).fill(false));
   flagged = Array.from({ length: rows }, () => Array(cols).fill(false));
-  gameOver = false;
-  firstClick = true;
-  seconds = 0;
+  minePositions = new Set();
+  gameOver = false; firstClick = true; paused = false;
+  seconds = 0; score = 0;
   clearInterval(timerInterval);
-  timerEl.textContent = '0';
-  messageEl.className = 'message';
-  messageEl.textContent = '';
-  updateStats();
-  renderBoard();
+  timerEl.textContent = '00:00';
+  messageEl.className = 'message'; messageEl.textContent = '';
+  pauseBtn.textContent = '⏸️'; pauseBtn.classList.remove('active');
+  updateStats(); renderBoard(); renderLeaderboard(); updateStatsUI();
 }
 
 function placeMines(safeR, safeC) {
@@ -320,67 +340,67 @@ function placeMines(safeR, safeC) {
     if (board[r][c] === -1) continue;
     if (Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1) continue;
     board[r][c] = -1;
+    minePositions.add(`${r},${c}`);
     placed++;
   }
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       if (board[r][c] === -1) continue;
       let count = 0;
-      for (let dr = -1; dr <= 1; dr++) {
-        for (let dc = -1; dc <= 1; dc++) {
-          const nr = r + dr, nc = c + dc;
-          if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && board[nr][nc] === -1) count++;
-        }
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+        const nr = r+dr, nc = c+dc;
+        if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && board[nr][nc] === -1) count++;
       }
       board[r][c] = count;
     }
   }
 }
 
-function reveal(r, c) {
+function reveal(r, c, animate=true) {
   if (r < 0 || r >= rows || c < 0 || c >= cols) return;
   if (revealed[r][c] || flagged[r][c]) return;
   revealed[r][c] = true;
   if (board[r][c] === 0) {
-    for (let dr = -1; dr <= 1; dr++) {
-      for (let dc = -1; dc <= 1; dc++) {
-        if (dr === 0 && dc === 0) continue;
-        reveal(r + dr, c + dc);
-      }
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+      if (dr === 0 && dc === 0) continue;
+      reveal(r+dr, c+dc, false);
     }
   }
 }
 
 function checkWin() {
   let unrevealed = 0;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      if (!revealed[r][c]) unrevealed++;
-    }
-  }
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (!revealed[r][c]) unrevealed++;
   return unrevealed === mines;
 }
 
 function endGame(won) {
   gameOver = true;
   clearInterval(timerInterval);
+  const stats = loadStats();
+  stats.games++;
   if (won) {
+    stats.wins++;
+    stats.streaks++;
+    if (stats.streaks > stats.bestStreak) stats.bestStreak = stats.streaks;
+    const ds = stats.diffStats[currentDiff] || { games:0, wins:0 };
+    ds.games++; ds.wins++;
+    stats.diffStats[currentDiff] = ds;
     score += Math.max(100, 500 - seconds * 2);
+    lastWinTime = seconds;
     messageEl.textContent = `🎉 You win! All safe zones found! Score: ${score}`;
     messageEl.className = 'message win';
     saveScore(currentDiff, seconds);
+    launchConfetti();
+    sfxWin();
   } else {
+    stats.streaks = 0;
     messageEl.textContent = '💥 Boom! You hit a mine! Try again!';
     messageEl.className = 'message lose';
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        if (board[r][c] === -1) revealed[r][c] = true;
-      }
-    }
+    sfxBoom();
   }
-  updateStats();
-  renderBoard();
-  renderLeaderboard();
+  saveStats(stats);
+  updateStats(); renderBoard(); renderLeaderboard(); updateStatsUI();
 }
 
 function updateStats() {
@@ -392,13 +412,14 @@ function updateStats() {
 
 function renderBoard() {
   boardEl.innerHTML = '';
-  boardEl.style.gridTemplateColumns = `repeat(${cols}, 36px)`;
+  boardEl.style.gridTemplateColumns = `repeat(${cols}, 38px)`;
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const cell = document.createElement('div');
       cell.className = 'cell';
-      cell.dataset.row = r;
-      cell.dataset.col = c;
+      cell.dataset.row = r; cell.dataset.col = c;
+      cell.setAttribute('role', 'button');
+      cell.setAttribute('aria-label', `Row ${r+1}, Column ${c+1}`);
       if (revealed[r][c]) {
         cell.classList.add('revealed');
         if (board[r][c] === -1) {
@@ -424,34 +445,27 @@ function renderBoard() {
 }
 
 function handleClick(r, c) {
-  if (gameOver || flagged[r][c] || revealed[r][c]) return;
+  if (gameOver || paused) return;
   if (audioCtx.state === 'suspended') audioCtx.resume();
+  if (flagMode) { handleRightClick(r, c); return; }
   if (firstClick) {
     firstClick = false;
     placeMines(r, c);
-    timerInterval = setInterval(() => { seconds++; timerEl.textContent = seconds; }, 1000);
+    timerInterval = setInterval(() => { if (!paused) { seconds++; timerEl.textContent = formatTime(seconds); } }, 1000);
   }
-  reveal(r, c);
-  if (board[r][c] === -1) {
-    sfxBoom();
-    endGame(false);
-    return;
-  }
+  if (revealed[r][c] || flagged[r][c]) return;
   sfxReveal();
-  if (checkWin()) {
-    sfxWin();
-    endGame(true);
-    return;
-  }
+  reveal(r, c);
+  if (board[r][c] === -1) { endGame(false); return; }
+  if (checkWin()) { endGame(true); return; }
   renderBoard();
 }
 
 function handleRightClick(r, c) {
-  if (gameOver || revealed[r][c]) return;
-  flagged[r][c] = !flagged[r][c];
+  if (gameOver || paused) return;
   sfxFlag();
-  updateStats();
-  renderBoard();
+  flagged[r][c] = !flagged[r][c];
+  updateStats(); renderBoard();
 }
 
 resetBtn.addEventListener('click', initGame);
@@ -464,6 +478,85 @@ document.querySelectorAll('.diff-btn').forEach(btn => {
     initGame();
   });
 });
+
+pauseBtn.addEventListener('click', () => {
+  if (gameOver || firstClick) return;
+  paused = !paused;
+  pauseBtn.textContent = paused ? '▶️' : '⏸️';
+  pauseBtn.classList.toggle('active', paused);
+});
+
+flagModeBtn.addEventListener('click', () => {
+  flagMode = !flagMode;
+  flagModeBtn.classList.toggle('active', flagMode);
+});
+
+darkToggle.addEventListener('click', () => {
+  darkMode = !darkMode;
+  document.body.classList.toggle('dark', darkMode);
+  darkToggle.textContent = darkMode ? '☀️' : '🌙';
+});
+
+shareBtn.addEventListener('click', async () => {
+  if (!lastWinTime) { alert('Win a game first!'); return; }
+  const text = `🐾 Furry Minesweeper — ${currentDiff} — ${formatTime(lastWinTime)}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    shareBtn.textContent = '✅ Copied!';
+    setTimeout(() => shareBtn.textContent = '📋 Copy last win time', 1500);
+  } catch {
+    alert('Copy failed. Your win time: ' + text);
+  }
+});
+
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const particles = Array.from({ length: 80 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    w: Math.random() * 8 + 4,
+    h: Math.random() * 6 + 3,
+    color: ['#f48fb1','#c2185b','#ff80ab','#ffe0b2','#80deea','#fff'][Math.floor(Math.random()*6)],
+    vy: Math.random() * 3 + 2,
+    vx: (Math.random() - 0.5) * 2,
+    rot: Math.random() * 360,
+    rotSpeed: (Math.random() - 0.5) * 10
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.rotSpeed;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 120) requestAnimationFrame(draw); else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+// Touch long-press for flag on mobile
+let longPressTimer = null;
+boardEl.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    longPressTimer = setTimeout(() => {
+      const touch = e.touches[0];
+      const el = document.elementFromPoint(touch.clientX, touch.clientY);
+      if (el && el.classList.contains('cell')) {
+        const r = +el.dataset.row, c = +el.dataset.col;
+        handleRightClick(r, c);
+        longPressTimer = null;
+      }
+    }, 500);
+  }
+}, { passive: true });
+boardEl.addEventListener('touchend', () => { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } });
+boardEl.addEventListener('touchmove', () => { if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; } });
 
 initGame();
 </script>
