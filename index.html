@@ -194,7 +194,7 @@
   <footer style="margin-top:18px;text-align:center;font-size:0.75rem;color:#880e4f;opacity:0.8;">
     <a href="/privacy.html" style="color:#880e4f;">Privacy</a> · <a href="/terms.html" style="color:#880e4f;">Terms</a>
     <span style="margin: 0 6px;">·</span>
-    <button class="share-btn" id="tipBtn" style="width:auto;display:inline-block;margin-top:0;padding:6px 12px;font-size:0.8rem;">☕ Buy me a coffee</button>
+    <a class="share-btn" href="mailto:molonkunuku@gmail.com?subject=Buy me a coffee for Furry Minesweeper&body=Hi,%0A%0AI'd like to buy you a coffee. Here's my message:" style="width:auto;display:inline-block;margin-top:0;padding:6px 12px;font-size:0.8rem;text-decoration:none;">☕ Buy me a coffee</a>
   </footer>
 </div>
 <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
@@ -516,13 +516,6 @@ shareBtn.addEventListener('click', async () => {
     alert('Copy failed. Your win time: ' + text);
   }
 });
-
-const tipBtn = document.getElementById('tipBtn');
-if (tipBtn) {
-  tipBtn.addEventListener('click', () => {
-    window.open('https://paypal.me/molonkunuku', '_blank');
-  });
-}
 
 function launchConfetti() {
   const canvas = document.getElementById('confettiCanvas');
